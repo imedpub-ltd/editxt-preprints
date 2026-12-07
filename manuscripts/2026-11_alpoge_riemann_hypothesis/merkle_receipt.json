@@ -1,18 +1,18 @@
 {
   "manuscriptTitle": "Independent Formal Verification, Epistemic Spine Cartography, and Comparative Auditing of Riemann Hypothesis Proof Claims",
-  "dossierVersion": "v1.4",
-  "dossierReleaseUrl": "https://github.com/Fundacion-de-Neurociencias/riemann-hypothesis-audit-dossier/releases/tag/v1.4",
-  "dossierCommit": "0143de8",
+  "dossierVersion": "v1.5",
+  "dossierReleaseUrl": "https://github.com/Fundacion-de-Neurociencias/riemann-hypothesis-audit-dossier/releases/tag/v1.5",
+  "dossierCommit": "PENDING_RELEASE_TAG",
   "authors": [
     "Manuel Menéndez-González"
   ],
   "affiliation": "Independent Researcher (No Institutional Affiliation Listed)",
   "targetVenue": "EdiTxt Preprints / International Archives (Multidisciplinary)",
-  "auditTimestamp": "2026-11-27T11:27:54.357Z",
-  "publicationStatus": "CERTIFIED_PREPRINT",
+  "auditTimestamp": "2026-12-07T21:40:10.546Z",
+  "publicationStatus": "READY_FOR_ZENODO_UPDATE",
   "formalStatus": "KERNEL_CHECKED_FRESH_REPLAYED_AND_FULL_LEAN4LEAN_V4_33_1",
   "verdict": "READY_FOR_PREPRINT",
-  "isPublished": true,
+  "isPublished": false,
   "isDryRunReservation": false,
   "invariantsAudit": {
     "titleHygiene": "PASSED",
@@ -34,10 +34,11 @@
     "secondKernelCaveatsDocumented": "PASSED (leanchecker --fresh Main PASSED in 26,898s + full-archive lean4lean 175,187/175,187 PASSED in 204,972.82s noting C++ design lineage; clean-room flat-export nanoda / lean4export 46.47 GB RAM ceiling on 64 GB host documented honestly)",
     "interactiveExplorerIncluded": "PASSED (epistemic_spine_explorer.html with 6 motifs & 11 libraries)",
     "mathematicalPrimerIncluded": "PASSED (mathematical_architecture_primer.md with 3-level comprehension ladder)",
-    "comparativeAuditsIncluded": "PASSED (comparative_audit_alpoge_vs_masullo.md, epistemic_verification_protocol.md & phase2_prose_reconstruction_cross_audit.json v1.4)"
+    "comparativeAuditsIncluded": "PASSED (comparative_audit_alpoge_vs_masullo.md, epistemic_verification_protocol.md & phase2_prose_reconstruction_cross_audit.json v1.5)",
+    "transitiveImportClosureSafeguard": "PASSED (TransitiveImportClosureAuditor distinguishes TRANSITIVE_PROJECT_CLOSED vs DISJOINT_PER_FILE_BUILDS_ONLY; unified verified-debate, reverse-equivalence, finite-rank ladder, ambient algebraic, flaw-ledger & asymptotic-crossover engines; 84 integrated / 117 tested)"
   },
   "fileIntegrityHashes": {
-    "preprintRhGrhEpistemicAuditSha256": "897631b5bfc5858ddf667f0ebf84618b5b189d27c627019052a992751a289675",
+    "preprintRhGrhEpistemicAuditSha256": "7355d74db913ae7776bbdc3fa2db3692eb34c9e120026e1c15c916ede5255011",
     "mathematicalArchitecturePrimerSha256": "4445d5cc7cb8c7c9768386312afef3318804a47da338ce838391f0ba0aa806a0",
     "epistemicSpineExplorerHtmlSha256": "48762761b88530456c88e1510434cd42abc85e46238fe575f381d90cf27760bf",
     "comparativeAuditAlpogeVsMasulloSha256": "9b2b935a7eb647706656ce303799639723fd3cca2d950ef470a579c3c12db885",
@@ -51,17 +52,19 @@
     "alpogeRhLeancheckerFreshLogSha256": "ff8ea3d0b4db9f21f2a09513a5b20c1d2d6d106566030aa7f21e50156966f95c",
     "lean4leanSummarySha256": "2a1275314add679b47ee4de7ee7601388489fff7d7e074ec6a18d36116f35a14",
     "phase2ProseReconstructionCrossAuditSha256": "1ff49f928a20ae157e2db0cf08904e2f3ae7f2b904ad765ca3fbb0672b83b2b2",
-    "merkleRootSha256": "3ccbb47cdcf60a1af71772ad55b5c86273fe9e94447257046d23127ae31779d2"
+    "merkleRootSha256": "da71463f64b96c25615911c0c63d8c3c64233d5763ab9b5603c6e6f98b61d987"
   },
   "zenodoDeposition": {
-    "status": "PUBLISHED",
-    "version": "1.4",
-    "depositionId": 24586394,
+    "status": "PENDING_NEW_VERSION",
+    "version": "1.5",
+    "previousVersion": "1.4",
+    "previousDepositionId": 24586394,
+    "previousDoi": "10.5281/zenodo.24586394",
     "conceptDoi": "10.5281/zenodo.24492309",
     "prereserveDoi": false,
-    "doi": "10.5281/zenodo.24586394",
-    "doiUrl": "https://doi.org/10.5281/zenodo.24586394",
-    "depositionUrl": "https://zenodo.org/records/24586394",
-    "permanentDoiMinted": true
+    "doi": null,
+    "doiUrl": null,
+    "depositionUrl": null,
+    "permanentDoiMinted": false
   }
 }

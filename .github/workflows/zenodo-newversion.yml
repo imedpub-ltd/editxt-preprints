@@ -1,0 +1,86 @@
+name: "Zenodo New Version Deposition"
+
+on:
+  workflow_dispatch:
+    inputs:
+      previous_deposition_id:
+        description: 'Existing Zenodo deposition ID to create a new version from (e.g. 24586394)'
+        required: true
+      version:
+        description: 'New version string (e.g. 1.5)'
+        required: true
+      publication_date:
+        description: 'Publication date YYYY-MM-DD'
+        required: true
+      metadata_path:
+        description: 'Path to manuscript_metadata.json'
+        required: true
+      description_path:
+        description: 'Path to HTML/text description file for Zenodo'
+        required: true
+      notes:
+        description: 'Version release notes for Zenodo metadata'
+        required: false
+        default: ''
+      files:
+        description: 'Comma-separated list of file paths to upload'
+        required: true
+      mode:
+        description: 'Deposition mode'
+        required: true
+        type: choice
+        default: 'dry-run'
+        options:
+          - 'dry-run'
+          - 'draft'
+          - 'publish'
+      confirm_live_publish:
+        description: 'Type "CONFIRM" if mode is publish (Strict Safety Gate)'
+        required: false
+        default: ''
+
+permissions:
+  contents: read
+
+jobs:
+  deposit-newversion:
+    name: Execute Zenodo New-Version Deposition
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Run Zenodo New-Version Script
+        env:
+          ZENODO_TOKEN: ${{ secrets.ZENODO_TOKEN }}
+        run: |
+          ARGS=(
+            "--previous-id" "${{ github.event.inputs.previous_deposition_id }}"
+            "--version" "${{ github.event.inputs.version }}"
+            "--date" "${{ github.event.inputs.publication_date }}"
+            "--metadata" "${{ github.event.inputs.metadata_path }}"
+            "--description-file" "${{ github.event.inputs.description_path }}"
+            "--files" "${{ github.event.inputs.files }}"
+          )
+          if [ -n "${{ github.event.inputs.notes }}" ]; then
+            ARGS+=("--notes" "${{ github.event.inputs.notes }}")
+          fi
+          MODE="${{ github.event.inputs.mode }}"
+          if [ "$MODE" = "draft" ]; then
+            ARGS+=("--draft")
+          elif [ "$MODE" = "publish" ]; then
+            if [ "${{ github.event.inputs.confirm_live_publish }}" != "CONFIRM" ]; then
+              echo "::error ::Safety Guard: confirm_live_publish must be CONFIRM for publish mode."
+              exit 1
+            fi
+            ARGS+=("--publish" "--confirm" "CONFIRM")
+          else
+            ARGS+=("--dry-run")
+          fi
+
+          node scripts/zenodo-newversion.mjs "${ARGS[@]}"

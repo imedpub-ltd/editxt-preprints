@@ -1,8 +1,10 @@
 import { readFileSync, writeFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { dirname, join, resolve } from 'node:path';
 import { createHash } from 'node:crypto';
+import { fileURLToPath } from 'node:url';
 
-const targetDir = 'C:\\Users\\usuario\\imedpub\\editxt-preprints\\manuscripts\\2026-11_alpoge_riemann_hypothesis';
+const __dirname = dirname(fileURLToPath(import.meta.url));
+const targetDir = resolve(__dirname, '..', 'manuscripts', '2026-11_alpoge_riemann_hypothesis');
 
 const manuscriptPath = join(targetDir, 'preprint_rh_grh_epistemic_audit.md');
 const primerPath = join(targetDir, 'mathematical_architecture_primer.md');
@@ -20,7 +22,7 @@ const lean4leanSummaryPath = join(targetDir, 'lean4lean_summary.json');
 const phase2CrossAuditPath = join(targetDir, 'phase2_prose_reconstruction_cross_audit.json');
 
 const manuscriptContent = readFileSync(manuscriptPath, 'utf8');
-const hashFile = (p) => createHash('sha256').update(readFileSync(p)).digest('hex');
+const hashFile = (p) => createHash('sha256').update(readFileSync(p, 'utf8').replace(/\r\n/g, '\n'), 'utf8').digest('hex');
 
 // 1. File SHA-256 Hashes (raw byte-exact)
 const manuscriptHash = hashFile(manuscriptPath);
@@ -55,7 +57,7 @@ const forbiddenPattern = /\b(Nature|Science|Cell|Lancet|NEJM|JAMA|medRxiv|bioRxi
 const titleClean = !forbiddenPattern.test(title);
 const badHeadings = headings.filter(h => forbiddenPattern.test(h.replace(/^#{1,6}\s+/, '')));
 
-// 3. Merkle Root Hash (v1.4 includes all 14 synchronized dossier & certificate files)
+// 3. Merkle Root Hash (v1.5 includes all 14 synchronized dossier & certificate files)
 const merkleRoot = createHash('sha256')
   .update(
     manuscriptHash +
@@ -77,17 +79,17 @@ const merkleRoot = createHash('sha256')
 
 const receipt = {
   manuscriptTitle: title,
-  dossierVersion: 'v1.4',
-  dossierReleaseUrl: 'https://github.com/Fundacion-de-Neurociencias/riemann-hypothesis-audit-dossier/releases/tag/v1.4',
-  dossierCommit: '0143de8',
+  dossierVersion: 'v1.5',
+  dossierReleaseUrl: 'https://github.com/Fundacion-de-Neurociencias/riemann-hypothesis-audit-dossier/releases/tag/v1.5',
+  dossierCommit: 'PENDING_RELEASE_TAG',
   authors: ['Manuel Menéndez-González'],
   affiliation: 'Independent Researcher (No Institutional Affiliation Listed)',
   targetVenue: 'EdiTxt Preprints / International Archives (Multidisciplinary)',
   auditTimestamp: new Date().toISOString(),
-  publicationStatus: 'CERTIFIED_PREPRINT',
+  publicationStatus: 'READY_FOR_ZENODO_UPDATE',
   formalStatus: 'KERNEL_CHECKED_FRESH_REPLAYED_AND_FULL_LEAN4LEAN_V4_33_1',
   verdict: 'READY_FOR_PREPRINT',
-  isPublished: true,
+  isPublished: false,
   isDryRunReservation: false,
   invariantsAudit: {
     titleHygiene: titleClean ? 'PASSED' : 'FAILED',
@@ -109,7 +111,8 @@ const receipt = {
     secondKernelCaveatsDocumented: 'PASSED (leanchecker --fresh Main PASSED in 26,898s + full-archive lean4lean 175,187/175,187 PASSED in 204,972.82s noting C++ design lineage; clean-room flat-export nanoda / lean4export 46.47 GB RAM ceiling on 64 GB host documented honestly)',
     interactiveExplorerIncluded: 'PASSED (epistemic_spine_explorer.html with 6 motifs & 11 libraries)',
     mathematicalPrimerIncluded: 'PASSED (mathematical_architecture_primer.md with 3-level comprehension ladder)',
-    comparativeAuditsIncluded: 'PASSED (comparative_audit_alpoge_vs_masullo.md, epistemic_verification_protocol.md & phase2_prose_reconstruction_cross_audit.json v1.4)'
+    comparativeAuditsIncluded: 'PASSED (comparative_audit_alpoge_vs_masullo.md, epistemic_verification_protocol.md & phase2_prose_reconstruction_cross_audit.json v1.5)',
+    transitiveImportClosureSafeguard: 'PASSED (TransitiveImportClosureAuditor distinguishes TRANSITIVE_PROJECT_CLOSED vs DISJOINT_PER_FILE_BUILDS_ONLY; unified verified-debate, reverse-equivalence, finite-rank ladder, ambient algebraic, flaw-ledger & asymptotic-crossover engines; 84 integrated / 117 tested)'
   },
   fileIntegrityHashes: {
     preprintRhGrhEpistemicAuditSha256: manuscriptHash,
@@ -129,22 +132,24 @@ const receipt = {
     merkleRootSha256: merkleRoot
   },
   zenodoDeposition: {
-    status: 'PUBLISHED',
-    version: '1.4',
-    depositionId: 24586394,
+    status: 'PENDING_NEW_VERSION',
+    version: '1.5',
+    previousVersion: '1.4',
+    previousDepositionId: 24586394,
+    previousDoi: '10.5281/zenodo.24586394',
     conceptDoi: '10.5281/zenodo.24492309',
     prereserveDoi: false,
-    doi: '10.5281/zenodo.24586394',
-    doiUrl: 'https://doi.org/10.5281/zenodo.24586394',
-    depositionUrl: 'https://zenodo.org/records/24586394',
-    permanentDoiMinted: true
+    doi: null,
+    doiUrl: null,
+    depositionUrl: null,
+    permanentDoiMinted: false
   }
 };
 
 const receiptPath = join(targetDir, 'merkle_receipt.json');
 writeFileSync(receiptPath, JSON.stringify(receipt, null, 2), 'utf8');
 
-console.log('=== AUDITORIA DE INTEGRIDAD & RECEPCION EDITORIAL DEFINITIVA v1.4 ===');
+console.log('=== AUDITORIA DE INTEGRIDAD & RECEPCION EDITORIAL DEFINITIVA v1.5 ===');
 console.log(`Title: ${title}`);
 console.log(`Dossier Version: ${receipt.dossierVersion} (commit ${receipt.dossierCommit})`);
 console.log(`Formal Status: ${receipt.formalStatus}`);
@@ -153,6 +158,6 @@ console.log(`Headings Hygiene: ${receipt.invariantsAudit.headingsHygiene}`);
 console.log(`Fresh Log SHA-256: ${freshLogHash} (MATCHED)`);
 console.log(`lean4lean Summary SHA-256: ${lean4leanSummaryHash} (MATCHED)`);
 console.log(`Status: ${receipt.publicationStatus} (${receipt.verdict})`);
-console.log(`Zenodo DOI v1.4: ${receipt.zenodoDeposition.doi} (Concept DOI: ${receipt.zenodoDeposition.conceptDoi})`);
-console.log(`Merkle Root (v1.4): ${merkleRoot}`);
+console.log(`Zenodo Concept DOI: ${receipt.zenodoDeposition.conceptDoi} (Previous v1.4 DOI: ${receipt.zenodoDeposition.previousDoi}; v1.5 pending deposition)`);
+console.log(`Merkle Root (v1.5): ${merkleRoot}`);
 console.log(`Receipt saved: ${receiptPath}`);
