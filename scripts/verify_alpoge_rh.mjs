@@ -100,8 +100,8 @@ const merkleRoot = createHash('sha256')
 
 const receipt = {
   manuscriptTitle: title,
-  dossierVersion: 'v1.7',
-  dossierReleaseUrl: 'https://github.com/Fundacion-de-Neurociencias/riemann-hypothesis-audit-dossier/releases/tag/v1.7',
+  dossierVersion: 'v1.8',
+  dossierReleaseUrl: 'https://github.com/Fundacion-de-Neurociencias/riemann-hypothesis-audit-dossier/releases/tag/v1.8',
   dossierCommit: '392f476',
   authors: ['Manuel Menéndez-González'],
   affiliation: 'Independent Researcher (No Institutional Affiliation Listed)',
@@ -127,15 +127,15 @@ const receipt = {
     epistemiaPolarities: {
       alpogeRootTheorems: '0.245 (VALID_OPAQUE)',
       alpogePackageWithErh: '0.4075 (SUSPEND_JUDGMENT)',
-      alpogeDec7StatementSkeletons: 'SUSPEND_JUDGMENT (STATEMENT_SKELETON_ONLY_SORRY; 69,913 B, 41 files, 7,424 lines, 1,162 decls, 361 review sites, EFFECTIVE_GALACTIC)',
-      masulloInformalDraft: '0.850 (REFUTED_STRUCTURAL_CIRCULARITY, upgraded from SUSPEND_JUDGMENT; Hassana Labs + mccorvie)'
+      alpogeDec7StatementSkeletons: 'SUSPEND_JUDGMENT (STATEMENT_SKELETON_ONLY_SORRY; E_I=0.8500; 69,913 B, 41 files, 7,424 lines, 1,162 decls, 361 review sites, EFFECTIVE_GALACTIC)',
+      masulloInformalDraft: '0.850 (REFUTED_STRUCTURAL_CIRCULARITY, upgraded from SUSPEND_JUDGMENT; Hassana Labs + mccorvie, secondary TCB caveats documented)'
     },
-    secondKernelCaveatsDocumented: 'PASSED (leanchecker --fresh Main PASSED in 26,898s + full-archive lean4lean 175,187/175,187 PASSED in 204,972.82s noting C++ design lineage; clean-room flat-export nanoda / lean4export 46.47 GB RAM ceiling on 64 GB host documented honestly)',
+    secondKernelCaveatsDocumented: 'PASSED (leanchecker --fresh Main PASSED in 26,898s + full-archive lean4lean 175,187/175,187 PASSED in 204,972.82s noting C++ design lineage; clean-room flat-export nanoda / lean4export 46.47 GB RAM ceiling and post-cleanup n=100 sample limitation documented honestly)',
     interactiveExplorerIncluded: 'PASSED (epistemic_spine_explorer.html with 6 motifs & 11 libraries)',
     mathematicalPrimerIncluded: 'PASSED (mathematical_architecture_primer.md with 3-level comprehension ladder)',
-    comparativeAuditsIncluded: 'PASSED (comparative_audit_alpoge_vs_masullo.md, epistemic_verification_protocol.md, phase2_prose_reconstruction_cross_audit.json, december_2026_addendum_verdicts.json & alpoge_dec7_statements_blueprint_audit.json v1.7)',
-    decemberAddendumAudited: 'PASSED (dossier commits 5108ccc & 392f476: bit-exact Dec 7 statements_only.tar.gz audit [69,913 B, SHA-256 8320c39d..., 41 files / 7,424 lines / 1,162 decls / 361 review sites, EFFECTIVE_GALACTIC tower 3 (12 * n + 90)] + Masullo REFUTED_STRUCTURAL_CIRCULARITY)',
-    transitiveImportClosureSafeguard: 'PASSED (TransitiveImportClosureAuditor distinguishes TRANSITIVE_PROJECT_CLOSED vs DISJOINT_PER_FILE_BUILDS_ONLY; unified verified-debate, reverse-equivalence, finite-rank ladder, ambient algebraic, flaw-ledger & asymptotic-crossover engines; 84 integrated / 117 tested)'
+    comparativeAuditsIncluded: 'PASSED (comparative_audit_alpoge_vs_masullo.md, epistemic_verification_protocol.md, phase2_prose_reconstruction_cross_audit.json, december_2026_addendum_verdicts.json & alpoge_dec7_statements_blueprint_audit.json v1.8)',
+    decemberAddendumAudited: 'PASSED (dossier commits 5108ccc & 392f476: bit-exact Dec 7 statements_only.tar.gz static AST audit [69,913 B, SHA-256 8320c39d..., 41 files / 7,424 lines / 1,162 decls / 361 review sites, EFFECTIVE_GALACTIC tower 3 (12 * n + 90)] + Masullo REFUTED_STRUCTURAL_CIRCULARITY)',
+    transitiveImportClosureSafeguard: 'PASSED (transitive import-closure auditing distinguishes TRANSITIVE_PROJECT_CLOSED vs DISJOINT_PER_FILE_BUILDS_ONLY alongside unified structural & semantic verification oracles)'
   },
   fileIntegrityHashes: {
     preprintRhGrhEpistemicAuditSha256: manuscriptHash,
@@ -159,16 +159,16 @@ const receipt = {
   },
   zenodoDeposition: {
     status: 'PUBLISHED',
-    version: '1.7',
-    previousVersion: '1.6',
-    previousDepositionId: 24972227,
-    previousDoi: '10.5281/zenodo.24972227',
-    depositionId: 24978803,
+    version: '1.8',
+    previousVersion: '1.7',
+    previousDepositionId: 24978803,
+    previousDoi: '10.5281/zenodo.24978803',
+    depositionId: 24981569,
     conceptDoi: '10.5281/zenodo.24492309',
     prereserveDoi: false,
-    doi: '10.5281/zenodo.24978803',
-    doiUrl: 'https://doi.org/10.5281/zenodo.24978803',
-    depositionUrl: 'https://zenodo.org/records/24978803',
+    doi: '10.5281/zenodo.24981569',
+    doiUrl: 'https://doi.org/10.5281/zenodo.24981569',
+    depositionUrl: 'https://zenodo.org/records/24981569',
     permanentDoiMinted: true
   }
 };
@@ -176,7 +176,7 @@ const receipt = {
 const receiptPath = join(targetDir, 'merkle_receipt.json');
 writeFileSync(receiptPath, JSON.stringify(receipt, null, 2), 'utf8');
 
-console.log('=== AUDITORIA DE INTEGRIDAD & RECEPCION EDITORIAL DEFINITIVA v1.7 ===');
+console.log('=== AUDITORIA DE INTEGRIDAD & RECEPCION EDITORIAL DEFINITIVA v1.8 ===');
 console.log(`Title: ${title}`);
 console.log(`Dossier Version: ${receipt.dossierVersion} (commit ${receipt.dossierCommit})`);
 console.log(`Formal Status: ${receipt.formalStatus}`);
@@ -187,6 +187,6 @@ console.log(`lean4lean Summary SHA-256: ${lean4leanSummaryHash} (MATCHED)`);
 console.log(`Dec 2026 Addendum Verdicts SHA-256: ${decAddendumVerdictsHash} (MATCHED)`);
 console.log(`Dec 7 Blueprint Audit LF SHA-256: ${dec7BlueprintAuditHash} (MATCHED)`);
 console.log(`Status: ${receipt.publicationStatus} (${receipt.verdict})`);
-console.log(`Zenodo DOI v1.7: ${receipt.zenodoDeposition.doi} (Concept DOI: ${receipt.zenodoDeposition.conceptDoi})`);
-console.log(`Merkle Root (v1.7): ${merkleRoot}`);
+console.log(`Zenodo DOI v1.8: ${receipt.zenodoDeposition.doi} (Concept DOI: ${receipt.zenodoDeposition.conceptDoi})`);
+console.log(`Merkle Root (v1.8): ${merkleRoot}`);
 console.log(`Receipt saved: ${receiptPath}`);

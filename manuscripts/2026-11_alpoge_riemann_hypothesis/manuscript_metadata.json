@@ -1,15 +1,15 @@
 {
   "manuscript_id": "2026-11_alpoge_riemann_hypothesis",
   "title": "Independent Formal Verification, Epistemic Spine Cartography, and Comparative Auditing of Riemann Hypothesis Proof Claims",
-  "version": "1.7",
+  "version": "1.8",
   "status": "CERTIFIED_PREPRINT",
   "verdict": "READY_FOR_PREPRINT",
   "is_published": true,
   "is_finished": true,
   "publication_blocked": false,
   "permanent_doi_minted": true,
-  "zenodo_doi": "10.5281/zenodo.24978803",
-  "previous_zenodo_doi": "10.5281/zenodo.24972227",
+  "zenodo_doi": "10.5281/zenodo.24981569",
+  "previous_zenodo_doi": "10.5281/zenodo.24978803",
   "zenodo_concept_doi": "10.5281/zenodo.24492309",
   "authors": [
     {
@@ -89,7 +89,7 @@
     "nanoda_lean4export": "Single-threaded monolithic NDJSON export (~61.57 GB full) stalled at 46.47 GB on 64 GB host (clean-room flat export requires 82.6-98.8 GiB+ RAM)"
   },
   "public_dossier": "https://github.com/Fundacion-de-Neurociencias/riemann-hypothesis-audit-dossier",
-  "public_dossier_release": "https://github.com/Fundacion-de-Neurociencias/riemann-hypothesis-audit-dossier/releases/tag/v1.7",
+  "public_dossier_release": "https://github.com/Fundacion-de-Neurociencias/riemann-hypothesis-audit-dossier/releases/tag/v1.8",
   "public_dossier_commit": "392f476",
   "automated_platform": "https://github.com/Fundacion-de-Neurociencias/coresearcher",
   "dec7_statements_blueprint_audit": {
