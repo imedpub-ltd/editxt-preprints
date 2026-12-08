@@ -5,10 +5,31 @@
  *   POST /api/deposit/depositions/:previous_id/actions/newversion
  * Replaces draft files, updates metadata, and optionally publishes (strict safety guard).
  */
-import { existsSync, readFileSync } from 'node:fs';
-import { basename, resolve } from 'node:path';
+import { execFileSync } from 'node:child_process';
+import { existsSync, mkdtempSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { basename, dirname, join, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 const BASE_URL = 'https://zenodo.org/api';
+const CURL_BIN = process.platform === 'win32' ? 'curl.exe' : 'curl';
+
+function loadRepoDotEnvToken() {
+  const envPath = resolve(dirname(fileURLToPath(import.meta.url)), '..', '.env');
+  if (!existsSync(envPath)) return null;
+  const lines = readFileSync(envPath, 'utf8').split(/\r?\n/);
+  let zenodoToken = null;
+  let zenodoApiToken = null;
+  for (const line of lines) {
+    const match = line.match(/^\s*(?:export\s+)?(ZENODO_TOKEN|ZENODO_API_TOKEN)\s*=\s*(.+)$/);
+    if (!match) continue;
+    const val = match[2].trim().replace(/^['"]|['"]$/g, '');
+    if (!val) continue;
+    if (match[1] === 'ZENODO_TOKEN') zenodoToken = val;
+    else zenodoApiToken = val;
+  }
+  return zenodoToken || zenodoApiToken;
+}
 
 function parseArgs(argv) {
   const opts = {
@@ -19,6 +40,7 @@ function parseArgs(argv) {
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
     if (a === '--previous-id') opts.previousId = argv[++i];
+    else if (a === '--draft-id') opts.draftId = argv[++i];
     else if (a === '--version') opts.version = argv[++i];
     else if (a === '--date') opts.publicationDate = argv[++i];
     else if (a === '--metadata') opts.metadataPath = argv[++i];
@@ -33,19 +55,50 @@ function parseArgs(argv) {
   return opts;
 }
 
-async function zenodoFetch(url, options, token) {
-  const res = await fetch(url, {
-    ...options,
-    headers: {
-      Authorization: `Bearer ${token}`,
-      ...(options.headers || {}),
-    },
+function runCurlRequest(url, method, headers, token, extraArgs = []) {
+  const headerLines = [
+    `header = "Authorization: Bearer ${token}"`,
+    ...Object.entries(headers).map(([k, v]) => (v === '' ? `header = "${k}:"` : `header = "${k}: ${v}"`)),
+  ];
+  const args = ['-sS', '-X', method, '-K', '-', ...extraArgs, '-w', '\n__HTTP_STATUS__:%{http_code}', url];
+  const raw = execFileSync(CURL_BIN, args, {
+    input: `${headerLines.join('\n')}\n`,
+    encoding: 'utf8',
+    maxBuffer: 50 * 1024 * 1024,
   });
-  const text = await res.text();
-  if (!res.ok) {
-    throw new Error(`Zenodo API HTTP ${res.status} on ${options.method || 'GET'} ${url}: ${text}`);
+  const marker = '\n__HTTP_STATUS__:';
+  const idx = raw.lastIndexOf(marker);
+  if (idx === -1) {
+    throw new Error(`Unexpected curl output without HTTP status marker on ${method} ${url}`);
   }
-  return text ? JSON.parse(text) : null;
+  const bodyText = raw.slice(0, idx);
+  const status = Number.parseInt(raw.slice(idx + marker.length).trim(), 10);
+  if (!Number.isFinite(status) || status < 200 || status >= 300) {
+    throw new Error(`Zenodo API HTTP ${status} on ${method} ${url}: ${bodyText}`);
+  }
+  return bodyText;
+}
+
+async function zenodoFetch(url, options, token) {
+  const method = options.method || 'GET';
+  const headers = {
+    Accept: 'application/json',
+    ...(options.headers || {}),
+  };
+  let tmpDir = null;
+  try {
+    const extraArgs = [];
+    if (options.body !== undefined) {
+      tmpDir = mkdtempSync(join(tmpdir(), 'zenodo-'));
+      const tmpFile = join(tmpDir, 'payload.json');
+      writeFileSync(tmpFile, options.body, 'utf8');
+      extraArgs.push('--data-binary', `@${tmpFile}`);
+    }
+    const bodyText = runCurlRequest(url, method, headers, token, extraArgs);
+    return bodyText.trim() ? JSON.parse(bodyText) : null;
+  } finally {
+    if (tmpDir) rmSync(tmpDir, { recursive: true, force: true });
+  }
 }
 
 async function main() {
@@ -143,25 +196,31 @@ async function main() {
     return;
   }
 
-  const token = process.env.ZENODO_TOKEN || process.env.ZENODO_API_TOKEN;
+  const token = process.env.ZENODO_TOKEN || process.env.ZENODO_API_TOKEN || loadRepoDotEnvToken();
   if (!token) {
-    throw new Error('ZENODO_TOKEN environment variable is required for draft/publish modes.');
+    throw new Error('ZENODO_TOKEN is required (env var or repo-root .env) for draft/publish modes.');
   }
 
   if (opts.mode === 'publish' && opts.confirm !== 'CONFIRM') {
     throw new Error('Safety Guard: --publish requires --confirm CONFIRM.');
   }
 
-  // 1. Trigger new version draft on Zenodo
-  console.log(`\n[1/5] Creating new version draft from deposition ${opts.previousId}...`);
-  const nv = await zenodoFetch(
-    `${BASE_URL}/deposit/depositions/${opts.previousId}/actions/newversion`,
-    { method: 'POST' },
-    token
-  );
-  const latestDraftUrl = nv?.links?.latest_draft;
-  if (!latestDraftUrl) {
-    throw new Error('Zenodo newversion response did not include links.latest_draft');
+  // 1-2. Trigger new version draft (or resume existing draft via --draft-id)
+  let latestDraftUrl;
+  if (opts.draftId) {
+    latestDraftUrl = `${BASE_URL}/deposit/depositions/${opts.draftId}`;
+    console.log(`\n[1/5] Resuming existing draft deposition ${opts.draftId}...`);
+  } else {
+    console.log(`\n[1/5] Creating new version draft from deposition ${opts.previousId}...`);
+    const nv = await zenodoFetch(
+      `${BASE_URL}/deposit/depositions/${opts.previousId}/actions/newversion`,
+      { method: 'POST' },
+      token
+    );
+    latestDraftUrl = nv?.links?.latest_draft;
+    if (!latestDraftUrl) {
+      throw new Error('Zenodo newversion response did not include links.latest_draft');
+    }
   }
 
   // 2. Fetch the new draft details
@@ -184,23 +243,31 @@ async function main() {
     );
   }
 
-  // 4. Upload new files to bucket
+  // 4. Upload new files (multipart deposit endpoint first, bucket PUT --data-binary fallback)
   console.log(`[4/5] Uploading ${resolvedFiles.length} new file(s) to draft ${draftId}...`);
   for (const filePath of resolvedFiles) {
     const fileName = basename(filePath);
-    const buffer = readFileSync(filePath);
-    const putRes = await fetch(`${bucketUrl}/${encodeURIComponent(fileName)}`, {
-      method: 'PUT',
-      headers: {
-        Authorization: `Bearer ${token}`,
-        'Content-Type': 'application/octet-stream',
-      },
-      body: buffer,
-    });
-    if (!putRes.ok) {
-      throw new Error(`Failed uploading ${fileName} (HTTP ${putRes.status}): ${await putRes.text()}`);
+    const sizeBytes = statSync(filePath).size;
+    const curlFilePath = filePath.replace(/\\/g, '/');
+    try {
+      runCurlRequest(
+        `${BASE_URL}/deposit/depositions/${draftId}/files`,
+        'POST',
+        { Accept: 'application/json', Expect: '' },
+        token,
+        ['-F', `file=@${curlFilePath}`, '-F', `name=${fileName}`]
+      );
+    } catch (multipartErr) {
+      console.warn(`  Multipart upload fallback to bucket PUT for ${fileName}: ${multipartErr.message}`);
+      runCurlRequest(
+        `${bucketUrl}/${encodeURIComponent(fileName)}`,
+        'PUT',
+        { 'Content-Type': 'application/octet-stream', Accept: 'application/json', Expect: '' },
+        token,
+        ['--data-binary', `@${curlFilePath}`]
+      );
     }
-    console.log(`  Uploaded: ${fileName} (${buffer.length} bytes)`);
+    console.log(`  Uploaded: ${fileName} (${sizeBytes} bytes)`);
   }
 
   // 5. Update metadata

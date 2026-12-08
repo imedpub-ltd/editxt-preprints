@@ -8,11 +8,11 @@
   ],
   "affiliation": "Independent Researcher (No Institutional Affiliation Listed)",
   "targetVenue": "EdiTxt Preprints / International Archives (Multidisciplinary)",
-  "auditTimestamp": "2026-12-07T21:40:10.546Z",
-  "publicationStatus": "READY_FOR_ZENODO_UPDATE",
+  "auditTimestamp": "2026-12-08T10:11:21.753Z",
+  "publicationStatus": "CERTIFIED_PREPRINT",
   "formalStatus": "KERNEL_CHECKED_FRESH_REPLAYED_AND_FULL_LEAN4LEAN_V4_33_1",
   "verdict": "READY_FOR_PREPRINT",
-  "isPublished": false,
+  "isPublished": true,
   "isDryRunReservation": false,
   "invariantsAudit": {
     "titleHygiene": "PASSED",
@@ -55,16 +55,17 @@
     "merkleRootSha256": "da71463f64b96c25615911c0c63d8c3c64233d5763ab9b5603c6e6f98b61d987"
   },
   "zenodoDeposition": {
-    "status": "PENDING_NEW_VERSION",
+    "status": "PUBLISHED",
     "version": "1.5",
     "previousVersion": "1.4",
     "previousDepositionId": 24586394,
     "previousDoi": "10.5281/zenodo.24586394",
+    "depositionId": 24970373,
     "conceptDoi": "10.5281/zenodo.24492309",
     "prereserveDoi": false,
-    "doi": null,
-    "doiUrl": null,
-    "depositionUrl": null,
-    "permanentDoiMinted": false
+    "doi": "10.5281/zenodo.24970373",
+    "doiUrl": "https://doi.org/10.5281/zenodo.24970373",
+    "depositionUrl": "https://zenodo.org/records/24970373",
+    "permanentDoiMinted": true
   }
 }

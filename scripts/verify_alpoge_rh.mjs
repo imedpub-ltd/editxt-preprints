@@ -86,10 +86,10 @@ const receipt = {
   affiliation: 'Independent Researcher (No Institutional Affiliation Listed)',
   targetVenue: 'EdiTxt Preprints / International Archives (Multidisciplinary)',
   auditTimestamp: new Date().toISOString(),
-  publicationStatus: 'READY_FOR_ZENODO_UPDATE',
+  publicationStatus: 'CERTIFIED_PREPRINT',
   formalStatus: 'KERNEL_CHECKED_FRESH_REPLAYED_AND_FULL_LEAN4LEAN_V4_33_1',
   verdict: 'READY_FOR_PREPRINT',
-  isPublished: false,
+  isPublished: true,
   isDryRunReservation: false,
   invariantsAudit: {
     titleHygiene: titleClean ? 'PASSED' : 'FAILED',
@@ -132,17 +132,18 @@ const receipt = {
     merkleRootSha256: merkleRoot
   },
   zenodoDeposition: {
-    status: 'PENDING_NEW_VERSION',
+    status: 'PUBLISHED',
     version: '1.5',
     previousVersion: '1.4',
     previousDepositionId: 24586394,
     previousDoi: '10.5281/zenodo.24586394',
+    depositionId: 24970373,
     conceptDoi: '10.5281/zenodo.24492309',
     prereserveDoi: false,
-    doi: null,
-    doiUrl: null,
-    depositionUrl: null,
-    permanentDoiMinted: false
+    doi: '10.5281/zenodo.24970373',
+    doiUrl: 'https://doi.org/10.5281/zenodo.24970373',
+    depositionUrl: 'https://zenodo.org/records/24970373',
+    permanentDoiMinted: true
   }
 };
 
@@ -158,6 +159,6 @@ console.log(`Headings Hygiene: ${receipt.invariantsAudit.headingsHygiene}`);
 console.log(`Fresh Log SHA-256: ${freshLogHash} (MATCHED)`);
 console.log(`lean4lean Summary SHA-256: ${lean4leanSummaryHash} (MATCHED)`);
 console.log(`Status: ${receipt.publicationStatus} (${receipt.verdict})`);
-console.log(`Zenodo Concept DOI: ${receipt.zenodoDeposition.conceptDoi} (Previous v1.4 DOI: ${receipt.zenodoDeposition.previousDoi}; v1.5 pending deposition)`);
+console.log(`Zenodo DOI v1.5: ${receipt.zenodoDeposition.doi} (Concept DOI: ${receipt.zenodoDeposition.conceptDoi})`);
 console.log(`Merkle Root (v1.5): ${merkleRoot}`);
 console.log(`Receipt saved: ${receiptPath}`);
