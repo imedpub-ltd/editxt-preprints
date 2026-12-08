@@ -1,0 +1,54 @@
+{
+  "addendum_id": "rh-grh-december-2026-addendum",
+  "audit_date_utc": "2026-12-08",
+  "baseline_dossier_commit": "0143de873669d518f9193b01119052cdd0379cad",
+  "targets": [
+    {
+      "target_id": "alpoge_dec2026_number_theory_claims",
+      "claimant": "Levent Alpoge (+ Claude AI & anonymous colleague)",
+      "announcement_date": "2026-12-07",
+      "claimed_scope": [
+        "abc conjecture (uniform over number fields, optimal to first order) & Szpiro's conjecture",
+        "Effective Roth's theorem (subspace versions with computable bounds)",
+        "Effective Mordell conjecture & Shafarevich extensions",
+        "Vojta's conjecture & Bombieri-Lang conjecture",
+        "Effective Zilber-Pink conjecture for all mixed Shimura varieties",
+        "Candidate notion of absolute shtukas",
+        "New proofs of Extended Riemann Hypothesis (ERH), Artin's conjecture, and Dedekind's conjecture",
+        "Skolem decidability corollaries"
+      ],
+      "artifact_form": "41 Lean 4 statement files with every proof body left as sorry",
+      "lean_files_count": 41,
+      "sorry_status": "ALL_PROOF_BODIES_SORRY",
+      "compiled_proof_coverage_pct": 0.0,
+      "epistemic_verdict": "SUSPEND_JUDGMENT",
+      "kernel_hygiene_status": "STATEMENT_SKELETON_ONLY_SORRY",
+      "contrast_with_nov20_rh_release": "Unlike the November 20, 2026 RH/Dirichlet GRH archive (175,187 compiled files, 0 sorry, lake build Main + leanchecker --fresh + lean4lean 175,187/175,187 verified -> VALID_OPAQUE), the December 7 release provides zero compiled proof bodies and cannot be promoted beyond SUSPEND_JUDGMENT until complete 0-sorry proofs pass independent kernel replay and statement-fidelity checks."
+    },
+    {
+      "target_id": "masullo_hecke_grh_dec2026_mechanical_update",
+      "claimant": "Alessandro Maria Masullo (audited by Hassana Labs & community formalization)",
+      "update_date": "2026-12-07",
+      "external_audit_sources": [
+        "https://github.com/leochlon/music-of-the-primes-lean",
+        "https://github.com/mccorvie/riemann-masullo"
+      ],
+      "key_findings": {
+        "hassana_labs_issues_total": 44,
+        "hassana_labs_new_issues": 23,
+        "hassana_labs_lean_lines_approx": 80000,
+        "hassana_labs_independent_lean_files": 531,
+        "hassana_labs_checked_declarations": 1393,
+        "hassana_labs_total_listed_declarations": 1506,
+        "community_refuted_statements_approx": 293,
+        "central_circularity_theorem": "BoundaryFreeTraceRepairD.remainder_independent_iff_critical_line (Theorem 12.5.1.1 remainder width-independence is logically equivalent to all zeros lying on Re(s) = 1/2)"
+      },
+      "epistemic_verdict": "REFUTED_STRUCTURAL_CIRCULARITY",
+      "tcb_caveats_on_external_audit": [
+        "Hassana Labs repository consists of 531 independent per-file Lean builds importing Mathlib rather than a single transitive Lean project, so global cross-file type compatibility is not guaranteed.",
+        "Key analytical pillars remain conditional (Hecke continuation for K != Q, Hadamard factorization, nuclearity PA(h) = RWR identity).",
+        "Verification relies on per-file compiler receipts over cached Mathlib rather than a full clean-room leanchecker --fresh replay."
+      ]
+    }
+  ]
+}

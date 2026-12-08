@@ -106,6 +106,19 @@ Mario Carneiro.
   \url{https://leanprover-community.github.io/blog/posts/riemann-hypothesis/},
   2026.
 
+\bibitem{hassanalabs2026}
+{Hassana Labs}.
+\newblock \texttt{music-of-the-primes-lean}: Independent {Lean 4} verified
+  debate audit of {Masullo's} \textit{The Music of the Primes} (531 per-file
+  modules, 44 cataloged issues).
+\newblock \url{https://github.com/leochlon/music-of-the-primes-lean}, 2026.
+
+\bibitem{mccorvie2026}
+Ryan McCorvie.
+\newblock \texttt{riemann-masullo}: Community {Lean 4} formalization and
+  statement-refutation audit of {Masullo's} manuscript.
+\newblock \url{https://github.com/mccorvie/riemann-masullo}, 2026.
+
 \bibitem{thurston1994}
 William~P. Thurston.
 \newblock On proof and progress in mathematics.

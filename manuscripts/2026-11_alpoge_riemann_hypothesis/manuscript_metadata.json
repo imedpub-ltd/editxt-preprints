@@ -1,15 +1,15 @@
 {
   "manuscript_id": "2026-11_alpoge_riemann_hypothesis",
   "title": "Independent Formal Verification, Epistemic Spine Cartography, and Comparative Auditing of Riemann Hypothesis Proof Claims",
-  "version": "1.5",
+  "version": "1.6",
   "status": "CERTIFIED_PREPRINT",
   "verdict": "READY_FOR_PREPRINT",
   "is_published": true,
   "is_finished": true,
   "publication_blocked": false,
   "permanent_doi_minted": true,
-  "zenodo_doi": "10.5281/zenodo.24970373",
-  "previous_zenodo_doi": "10.5281/zenodo.24586394",
+  "zenodo_doi": "10.5281/zenodo.24972227",
+  "previous_zenodo_doi": "10.5281/zenodo.24970373",
   "zenodo_concept_doi": "10.5281/zenodo.24492309",
   "authors": [
     {
@@ -89,8 +89,31 @@
     "nanoda_lean4export": "Single-threaded monolithic NDJSON export (~61.57 GB full) stalled at 46.47 GB on 64 GB host (clean-room flat export requires 82.6-98.8 GiB+ RAM)"
   },
   "public_dossier": "https://github.com/Fundacion-de-Neurociencias/riemann-hypothesis-audit-dossier",
-  "public_dossier_release": "https://github.com/Fundacion-de-Neurociencias/riemann-hypothesis-audit-dossier/releases/tag/v1.5",
+  "public_dossier_release": "https://github.com/Fundacion-de-Neurociencias/riemann-hypothesis-audit-dossier/releases/tag/v1.6",
+  "public_dossier_commit": "5108ccc",
   "automated_platform": "https://github.com/Fundacion-de-Neurociencias/coresearcher",
+  "december_2026_addendum": {
+    "verdicts_certificate": "certificates/december_2026_addendum_verdicts.json",
+    "verdicts_certificate_sha256": "117544625101e199322540d72084595781c7f80a5eb7a1982436459791ba3d3d",
+    "alpoge_dec7_drop": {
+      "lean_files": 41,
+      "compiled_proof_coverage_pct": 0.0,
+      "verdict": "SUSPEND_JUDGMENT",
+      "kernel_hygiene_status": "STATEMENT_SKELETON_ONLY_SORRY"
+    },
+    "masullo_mechanical_upgrade": {
+      "verdict": "REFUTED_STRUCTURAL_CIRCULARITY",
+      "hassana_labs_repo": "https://github.com/leochlon/music-of-the-primes-lean",
+      "community_repo": "https://github.com/mccorvie/riemann-masullo",
+      "hassana_labs_issues_total": 44,
+      "hassana_labs_new_issues": 23,
+      "hassana_labs_disjoint_files": 531,
+      "hassana_labs_checked_declarations": 1393,
+      "hassana_labs_total_declarations": 1506,
+      "community_refuted_statements_approx": 293,
+      "central_circularity_theorem": "BoundaryFreeTraceRepairD.remainder_independent_iff_critical_line"
+    }
+  },
   "automated_auditing_extensions_v1_5": {
     "transitive_import_closure_auditor": {
       "closed_project_class": "TRANSITIVE_PROJECT_CLOSED",
@@ -110,5 +133,5 @@
       "tested": 117
     }
   },
-  "updated_at": "2026-12-08T10:10:26Z"
+  "updated_at": "2026-12-08T11:24:35Z"
 }
