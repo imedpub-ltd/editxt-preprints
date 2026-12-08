@@ -1,0 +1,412 @@
+{
+  "certificate_id": "alpoge-dec7-statements-blueprint-audit-v1",
+  "audited_at_utc": "2026-12-08",
+  "source_url": "https://alpo.ge/statements_only.tar.gz",
+  "archive_bytes": 69913,
+  "archive_sha256": "8320c39d8c43ba74d4ba5d3b2e3bb87a6340764d1c2e5d923d3f99f848636796",
+  "summary_counts": {
+    "lean_files": 41,
+    "total_lines": 7424,
+    "total_declarations": 1162,
+    "sorry_declarations": 41,
+    "compiled_proof_bodies": 0,
+    "custom_axioms": 0,
+    "metaprogramming_hygiene_failures": 0,
+    "polymorphic_schema_binders": 0,
+    "zero_review_site_clean_blueprints": [
+      "statements_only/DedekindConjecture.lean",
+      "statements_only/ExtendedRiemannHypothesis.lean"
+    ],
+    "total_syntactic_junk_lint_review_sites": 361,
+    "junk_lint_review_sites_by_kind": {
+      "BOCHNER_INTEGRAL": 1,
+      "DIVISION": 118,
+      "INVERSE": 46,
+      "RPOW": 171,
+      "SUPREMUM": 22,
+      "TO_REAL": 3
+    }
+  },
+  "junk_lint_interpretation_caveat": "Syntactic junk-value flags (RPOW, DIVISION, INVERSE, SUPREMUM, TO_REAL, BOCHNER_INTEGRAL) indicate conservative static review sites where boundary/non-negativity/nonzero hypotheses should be checked when discharging proofs — they are NOT confirmed mathematical counterexamples.",
+  "abc_effective_bound_audit": {
+    "file": "statements_only/AbcInequalityRationals.lean",
+    "verbatim_definition": "def AbcInequality : Prop := ∀ n : ℕ, NaturalInequalityAt (1 / (n + 1)) (tower 3 (12 * n + 90) : ℕ)",
+    "tower_height": 3,
+    "algorithmic_impact_tier": "EFFECTIVE_GALACTIC",
+    "breaks_deployed_cryptography": false,
+    "rationale": "Effective bound uses iterated exponential tower of height 3 (galactic constant; infeasible at physical key lengths)."
+  },
+  "epistemic_verdict": "SUSPEND_JUDGMENT",
+  "kernel_hygiene_status": "STATEMENT_SKELETON_ONLY_SORRY",
+  "per_file_audit": [
+    {
+      "file": "statements_only/AbcInequalityFields.lean",
+      "lines": 89,
+      "declarations": 9,
+      "sorry_declarations": 1,
+      "custom_axioms": 0,
+      "junk_lint_review_sites": 9,
+      "blueprint_verdict": "BLUEPRINT_REJECTED_STATEMENT_DEFECT"
+    },
+    {
+      "file": "statements_only/AbcInequalityRationals.lean",
+      "lines": 51,
+      "declarations": 6,
+      "sorry_declarations": 1,
+      "custom_axioms": 0,
+      "junk_lint_review_sites": 2,
+      "blueprint_verdict": "BLUEPRINT_REJECTED_STATEMENT_DEFECT"
+    },
+    {
+      "file": "statements_only/AbcInequalityRelative.lean",
+      "lines": 72,
+      "declarations": 13,
+      "sorry_declarations": 1,
+      "custom_axioms": 0,
+      "junk_lint_review_sites": 11,
+      "blueprint_verdict": "BLUEPRINT_REJECTED_STATEMENT_DEFECT"
+    },
+    {
+      "file": "statements_only/ArtinHolomorphy.lean",
+      "lines": 62,
+      "declarations": 6,
+      "sorry_declarations": 1,
+      "custom_axioms": 0,
+      "junk_lint_review_sites": 3,
+      "blueprint_verdict": "BLUEPRINT_REJECTED_STATEMENT_DEFECT"
+    },
+    {
+      "file": "statements_only/BogomolovMiyaokaYau.lean",
+      "lines": 331,
+      "declarations": 49,
+      "sorry_declarations": 1,
+      "custom_axioms": 0,
+      "junk_lint_review_sites": 21,
+      "blueprint_verdict": "BLUEPRINT_REJECTED_STATEMENT_DEFECT"
+    },
+    {
+      "file": "statements_only/BombieriLangConjecture.lean",
+      "lines": 228,
+      "declarations": 32,
+      "sorry_declarations": 1,
+      "custom_axioms": 0,
+      "junk_lint_review_sites": 7,
+      "blueprint_verdict": "BLUEPRINT_REJECTED_STATEMENT_DEFECT"
+    },
+    {
+      "file": "statements_only/BombieriLangHeights.lean",
+      "lines": 428,
+      "declarations": 67,
+      "sorry_declarations": 1,
+      "custom_axioms": 0,
+      "junk_lint_review_sites": 26,
+      "blueprint_verdict": "BLUEPRINT_REJECTED_STATEMENT_DEFECT"
+    },
+    {
+      "file": "statements_only/BombieriLangHypersurface.lean",
+      "lines": 194,
+      "declarations": 26,
+      "sorry_declarations": 1,
+      "custom_axioms": 0,
+      "junk_lint_review_sites": 9,
+      "blueprint_verdict": "BLUEPRINT_REJECTED_STATEMENT_DEFECT"
+    },
+    {
+      "file": "statements_only/ClassGroupsAndFields.lean",
+      "lines": 142,
+      "declarations": 21,
+      "sorry_declarations": 1,
+      "custom_axioms": 0,
+      "junk_lint_review_sites": 22,
+      "blueprint_verdict": "BLUEPRINT_REJECTED_STATEMENT_DEFECT"
+    },
+    {
+      "file": "statements_only/DedekindConjecture.lean",
+      "lines": 26,
+      "declarations": 4,
+      "sorry_declarations": 1,
+      "custom_axioms": 0,
+      "junk_lint_review_sites": 0,
+      "blueprint_verdict": "BLUEPRINT_LOCKED_STATEMENT_CLEAN"
+    },
+    {
+      "file": "statements_only/EffectiveFaltings.lean",
+      "lines": 124,
+      "declarations": 16,
+      "sorry_declarations": 1,
+      "custom_axioms": 0,
+      "junk_lint_review_sites": 7,
+      "blueprint_verdict": "BLUEPRINT_REJECTED_STATEMENT_DEFECT"
+    },
+    {
+      "file": "statements_only/EffectiveFaltingsCosets.lean",
+      "lines": 433,
+      "declarations": 63,
+      "sorry_declarations": 1,
+      "custom_axioms": 0,
+      "junk_lint_review_sites": 21,
+      "blueprint_verdict": "BLUEPRINT_REJECTED_STATEMENT_DEFECT"
+    },
+    {
+      "file": "statements_only/EffectiveMordell.lean",
+      "lines": 123,
+      "declarations": 18,
+      "sorry_declarations": 1,
+      "custom_axioms": 0,
+      "junk_lint_review_sites": 4,
+      "blueprint_verdict": "BLUEPRINT_REJECTED_STATEMENT_DEFECT"
+    },
+    {
+      "file": "statements_only/EffectiveMordellSharp.lean",
+      "lines": 126,
+      "declarations": 19,
+      "sorry_declarations": 1,
+      "custom_axioms": 0,
+      "junk_lint_review_sites": 8,
+      "blueprint_verdict": "BLUEPRINT_REJECTED_STATEMENT_DEFECT"
+    },
+    {
+      "file": "statements_only/EffectiveRidout.lean",
+      "lines": 55,
+      "declarations": 8,
+      "sorry_declarations": 1,
+      "custom_axioms": 0,
+      "junk_lint_review_sites": 5,
+      "blueprint_verdict": "BLUEPRINT_REJECTED_STATEMENT_DEFECT"
+    },
+    {
+      "file": "statements_only/EffectiveRoth.lean",
+      "lines": 29,
+      "declarations": 4,
+      "sorry_declarations": 1,
+      "custom_axioms": 0,
+      "junk_lint_review_sites": 3,
+      "blueprint_verdict": "BLUEPRINT_REJECTED_STATEMENT_DEFECT"
+    },
+    {
+      "file": "statements_only/EffectiveShafarevich.lean",
+      "lines": 104,
+      "declarations": 15,
+      "sorry_declarations": 1,
+      "custom_axioms": 0,
+      "junk_lint_review_sites": 3,
+      "blueprint_verdict": "BLUEPRINT_REJECTED_STATEMENT_DEFECT"
+    },
+    {
+      "file": "statements_only/EffectiveSubspace.lean",
+      "lines": 77,
+      "declarations": 12,
+      "sorry_declarations": 1,
+      "custom_axioms": 0,
+      "junk_lint_review_sites": 10,
+      "blueprint_verdict": "BLUEPRINT_REJECTED_STATEMENT_DEFECT"
+    },
+    {
+      "file": "statements_only/ErdosSzemeredi.lean",
+      "lines": 65,
+      "declarations": 9,
+      "sorry_declarations": 1,
+      "custom_axioms": 0,
+      "junk_lint_review_sites": 4,
+      "blueprint_verdict": "BLUEPRINT_REJECTED_STATEMENT_DEFECT"
+    },
+    {
+      "file": "statements_only/ExtendedRiemannHypothesis.lean",
+      "lines": 16,
+      "declarations": 2,
+      "sorry_declarations": 1,
+      "custom_axioms": 0,
+      "junk_lint_review_sites": 0,
+      "blueprint_verdict": "BLUEPRINT_LOCKED_STATEMENT_CLEAN"
+    },
+    {
+      "file": "statements_only/FourTermEquation.lean",
+      "lines": 39,
+      "declarations": 6,
+      "sorry_declarations": 1,
+      "custom_axioms": 0,
+      "junk_lint_review_sites": 1,
+      "blueprint_verdict": "BLUEPRINT_REJECTED_STATEMENT_DEFECT"
+    },
+    {
+      "file": "statements_only/FueterPolyaConjecture.lean",
+      "lines": 284,
+      "declarations": 69,
+      "sorry_declarations": 1,
+      "custom_axioms": 0,
+      "junk_lint_review_sites": 8,
+      "blueprint_verdict": "BLUEPRINT_REJECTED_STATEMENT_DEFECT"
+    },
+    {
+      "file": "statements_only/FueterPolyaExplicit.lean",
+      "lines": 21,
+      "declarations": 3,
+      "sorry_declarations": 1,
+      "custom_axioms": 0,
+      "junk_lint_review_sites": 2,
+      "blueprint_verdict": "BLUEPRINT_REJECTED_STATEMENT_DEFECT"
+    },
+    {
+      "file": "statements_only/HeightConjecture.lean",
+      "lines": 312,
+      "declarations": 42,
+      "sorry_declarations": 1,
+      "custom_axioms": 0,
+      "junk_lint_review_sites": 12,
+      "blueprint_verdict": "BLUEPRINT_REJECTED_STATEMENT_DEFECT"
+    },
+    {
+      "file": "statements_only/LangSilvermanConjecture.lean",
+      "lines": 381,
+      "declarations": 52,
+      "sorry_declarations": 1,
+      "custom_axioms": 0,
+      "junk_lint_review_sites": 22,
+      "blueprint_verdict": "BLUEPRINT_REJECTED_STATEMENT_DEFECT"
+    },
+    {
+      "file": "statements_only/MordellPlaneCurves.lean",
+      "lines": 72,
+      "declarations": 8,
+      "sorry_declarations": 1,
+      "custom_axioms": 0,
+      "junk_lint_review_sites": 3,
+      "blueprint_verdict": "BLUEPRINT_REJECTED_STATEMENT_DEFECT"
+    },
+    {
+      "file": "statements_only/PolynomialValues.lean",
+      "lines": 58,
+      "declarations": 12,
+      "sorry_declarations": 1,
+      "custom_axioms": 0,
+      "junk_lint_review_sites": 1,
+      "blueprint_verdict": "BLUEPRINT_REJECTED_STATEMENT_DEFECT"
+    },
+    {
+      "file": "statements_only/SerreUniformityQuestion.lean",
+      "lines": 113,
+      "declarations": 11,
+      "sorry_declarations": 1,
+      "custom_axioms": 0,
+      "junk_lint_review_sites": 3,
+      "blueprint_verdict": "BLUEPRINT_REJECTED_STATEMENT_DEFECT"
+    },
+    {
+      "file": "statements_only/ShafarevichVarieties.lean",
+      "lines": 245,
+      "declarations": 29,
+      "sorry_declarations": 1,
+      "custom_axioms": 0,
+      "junk_lint_review_sites": 8,
+      "blueprint_verdict": "BLUEPRINT_REJECTED_STATEMENT_DEFECT"
+    },
+    {
+      "file": "statements_only/SharpMordellConjecture.lean",
+      "lines": 787,
+      "declarations": 129,
+      "sorry_declarations": 1,
+      "custom_axioms": 0,
+      "junk_lint_review_sites": 35,
+      "blueprint_verdict": "BLUEPRINT_REJECTED_STATEMENT_DEFECT"
+    },
+    {
+      "file": "statements_only/SkolemPositivity.lean",
+      "lines": 215,
+      "declarations": 39,
+      "sorry_declarations": 1,
+      "custom_axioms": 0,
+      "junk_lint_review_sites": 5,
+      "blueprint_verdict": "BLUEPRINT_REJECTED_STATEMENT_DEFECT"
+    },
+    {
+      "file": "statements_only/SkolemProblem.lean",
+      "lines": 183,
+      "declarations": 28,
+      "sorry_declarations": 1,
+      "custom_axioms": 0,
+      "junk_lint_review_sites": 10,
+      "blueprint_verdict": "BLUEPRINT_REJECTED_STATEMENT_DEFECT"
+    },
+    {
+      "file": "statements_only/SzpiroConjecture.lean",
+      "lines": 195,
+      "declarations": 32,
+      "sorry_declarations": 1,
+      "custom_axioms": 0,
+      "junk_lint_review_sites": 12,
+      "blueprint_verdict": "BLUEPRINT_REJECTED_STATEMENT_DEFECT"
+    },
+    {
+      "file": "statements_only/SzpiroConjectureSharp.lean",
+      "lines": 255,
+      "declarations": 39,
+      "sorry_declarations": 1,
+      "custom_axioms": 0,
+      "junk_lint_review_sites": 19,
+      "blueprint_verdict": "BLUEPRINT_REJECTED_STATEMENT_DEFECT"
+    },
+    {
+      "file": "statements_only/TorsionConjecture.lean",
+      "lines": 90,
+      "declarations": 15,
+      "sorry_declarations": 1,
+      "custom_axioms": 0,
+      "junk_lint_review_sites": 1,
+      "blueprint_verdict": "BLUEPRINT_REJECTED_STATEMENT_DEFECT"
+    },
+    {
+      "file": "statements_only/UniformBombieriLang.lean",
+      "lines": 104,
+      "declarations": 13,
+      "sorry_declarations": 1,
+      "custom_axioms": 0,
+      "junk_lint_review_sites": 1,
+      "blueprint_verdict": "BLUEPRINT_REJECTED_STATEMENT_DEFECT"
+    },
+    {
+      "file": "statements_only/UniformMordellCount.lean",
+      "lines": 75,
+      "declarations": 13,
+      "sorry_declarations": 1,
+      "custom_axioms": 0,
+      "junk_lint_review_sites": 4,
+      "blueprint_verdict": "BLUEPRINT_REJECTED_STATEMENT_DEFECT"
+    },
+    {
+      "file": "statements_only/UniformMordellCountSharp.lean",
+      "lines": 118,
+      "declarations": 19,
+      "sorry_declarations": 1,
+      "custom_axioms": 0,
+      "junk_lint_review_sites": 2,
+      "blueprint_verdict": "BLUEPRINT_REJECTED_STATEMENT_DEFECT"
+    },
+    {
+      "file": "statements_only/VojtaConjecture.lean",
+      "lines": 390,
+      "declarations": 54,
+      "sorry_declarations": 1,
+      "custom_axioms": 0,
+      "junk_lint_review_sites": 21,
+      "blueprint_verdict": "BLUEPRINT_REJECTED_STATEMENT_DEFECT"
+    },
+    {
+      "file": "statements_only/ZilberPinkConjecture.lean",
+      "lines": 315,
+      "declarations": 71,
+      "sorry_declarations": 1,
+      "custom_axioms": 0,
+      "junk_lint_review_sites": 6,
+      "blueprint_verdict": "BLUEPRINT_REJECTED_STATEMENT_DEFECT"
+    },
+    {
+      "file": "statements_only/ZilberPinkHeights.lean",
+      "lines": 397,
+      "declarations": 79,
+      "sorry_declarations": 1,
+      "custom_axioms": 0,
+      "junk_lint_review_sites": 10,
+      "blueprint_verdict": "BLUEPRINT_REJECTED_STATEMENT_DEFECT"
+    }
+  ]
+}

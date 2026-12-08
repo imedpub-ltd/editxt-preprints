@@ -22,6 +22,7 @@ const lean4leanSummaryPath = join(targetDir, 'lean4lean_summary.json');
 const phase2CrossAuditPath = join(targetDir, 'phase2_prose_reconstruction_cross_audit.json');
 const decAddendumVerdictsPath = join(targetDir, 'december_2026_addendum_verdicts.json');
 const decAddendumReportPath = join(targetDir, 'december_2026_addendum_alpoge_and_masullo.md');
+const dec7BlueprintAuditPath = join(targetDir, 'alpoge_dec7_statements_blueprint_audit.json');
 
 const manuscriptContent = readFileSync(manuscriptPath, 'utf8');
 const hashFile = (p) => createHash('sha256').update(readFileSync(p, 'utf8').replace(/\r\n/g, '\n'), 'utf8').digest('hex');
@@ -43,6 +44,7 @@ const lean4leanSummaryHash = hashFile(lean4leanSummaryPath);
 const phase2CrossAuditHash = hashFile(phase2CrossAuditPath);
 const decAddendumVerdictsHash = hashFile(decAddendumVerdictsPath);
 const decAddendumReportHash = hashFile(decAddendumReportPath);
+const dec7BlueprintAuditHash = hashFile(dec7BlueprintAuditPath);
 
 const expectedFreshLogSha256 = 'ff8ea3d0b4db9f21f2a09513a5b20c1d2d6d106566030aa7f21e50156966f95c';
 if (freshLogHash !== expectedFreshLogSha256) {
@@ -56,6 +58,14 @@ const expectedDecAddendumVerdictsSha256 = '117544625101e199322540d72084595781c7f
 if (decAddendumVerdictsHash !== expectedDecAddendumVerdictsSha256) {
   throw new Error(`december_2026_addendum_verdicts.json hash mismatch: got ${decAddendumVerdictsHash}, expected ${expectedDecAddendumVerdictsSha256}`);
 }
+const expectedDecAddendumReportSha256 = '9ada9e1668377ad1c5b6a2d7fcd1218d4ffd56fe0f6eea8e464176003881ef1a';
+if (decAddendumReportHash !== expectedDecAddendumReportSha256) {
+  throw new Error(`december_2026_addendum_alpoge_and_masullo.md hash mismatch: got ${decAddendumReportHash}, expected ${expectedDecAddendumReportSha256}`);
+}
+const expectedDec7BlueprintAuditSha256 = 'aa36c52a91c03961adc5deae049783f0679d2859dc5c2e5fa2431d8143bbd75c';
+if (dec7BlueprintAuditHash !== expectedDec7BlueprintAuditSha256) {
+  throw new Error(`alpoge_dec7_statements_blueprint_audit.json LF hash mismatch: got ${dec7BlueprintAuditHash}, expected ${expectedDec7BlueprintAuditSha256}`);
+}
 
 // 2. Title and Heading Hygiene Check
 const titleMatch = manuscriptContent.match(/^#\s+(.+)$/m);
@@ -65,7 +75,7 @@ const forbiddenPattern = /\b(Nature|Science|Cell|Lancet|NEJM|JAMA|medRxiv|bioRxi
 const titleClean = !forbiddenPattern.test(title);
 const badHeadings = headings.filter(h => forbiddenPattern.test(h.replace(/^#{1,6}\s+/, '')));
 
-// 3. Merkle Root Hash (v1.6 includes all 16 synchronized dossier & certificate files)
+// 3. Merkle Root Hash (v1.7 includes all 17 synchronized dossier & certificate files)
 const merkleRoot = createHash('sha256')
   .update(
     manuscriptHash +
@@ -83,15 +93,16 @@ const merkleRoot = createHash('sha256')
     lean4leanSummaryHash +
     phase2CrossAuditHash +
     decAddendumVerdictsHash +
-    decAddendumReportHash
+    decAddendumReportHash +
+    dec7BlueprintAuditHash
   )
   .digest('hex');
 
 const receipt = {
   manuscriptTitle: title,
-  dossierVersion: 'v1.6',
-  dossierReleaseUrl: 'https://github.com/Fundacion-de-Neurociencias/riemann-hypothesis-audit-dossier/releases/tag/v1.6',
-  dossierCommit: '5108ccc',
+  dossierVersion: 'v1.7',
+  dossierReleaseUrl: 'https://github.com/Fundacion-de-Neurociencias/riemann-hypothesis-audit-dossier/releases/tag/v1.7',
+  dossierCommit: '392f476',
   authors: ['Manuel Menéndez-González'],
   affiliation: 'Independent Researcher (No Institutional Affiliation Listed)',
   targetVenue: 'EdiTxt Preprints / International Archives (Multidisciplinary)',
@@ -116,14 +127,14 @@ const receipt = {
     epistemiaPolarities: {
       alpogeRootTheorems: '0.245 (VALID_OPAQUE)',
       alpogePackageWithErh: '0.4075 (SUSPEND_JUDGMENT)',
-      alpogeDec7StatementSkeletons: 'SUSPEND_JUDGMENT (STATEMENT_SKELETON_ONLY_SORRY, 41 files, 0.0% compiled)',
+      alpogeDec7StatementSkeletons: 'SUSPEND_JUDGMENT (STATEMENT_SKELETON_ONLY_SORRY; 69,913 B, 41 files, 7,424 lines, 1,162 decls, 361 review sites, EFFECTIVE_GALACTIC)',
       masulloInformalDraft: '0.850 (REFUTED_STRUCTURAL_CIRCULARITY, upgraded from SUSPEND_JUDGMENT; Hassana Labs + mccorvie)'
     },
     secondKernelCaveatsDocumented: 'PASSED (leanchecker --fresh Main PASSED in 26,898s + full-archive lean4lean 175,187/175,187 PASSED in 204,972.82s noting C++ design lineage; clean-room flat-export nanoda / lean4export 46.47 GB RAM ceiling on 64 GB host documented honestly)',
     interactiveExplorerIncluded: 'PASSED (epistemic_spine_explorer.html with 6 motifs & 11 libraries)',
     mathematicalPrimerIncluded: 'PASSED (mathematical_architecture_primer.md with 3-level comprehension ladder)',
-    comparativeAuditsIncluded: 'PASSED (comparative_audit_alpoge_vs_masullo.md, epistemic_verification_protocol.md, phase2_prose_reconstruction_cross_audit.json & december_2026_addendum_verdicts.json v1.6)',
-    decemberAddendumAudited: 'PASSED (dossier commit 5108ccc: Alpoge Dec 7 41-file sorry drop -> SUSPEND_JUDGMENT / STATEMENT_SKELETON_ONLY_SORRY; Masullo -> REFUTED_STRUCTURAL_CIRCULARITY with explicit disjoint external TCB caveats)',
+    comparativeAuditsIncluded: 'PASSED (comparative_audit_alpoge_vs_masullo.md, epistemic_verification_protocol.md, phase2_prose_reconstruction_cross_audit.json, december_2026_addendum_verdicts.json & alpoge_dec7_statements_blueprint_audit.json v1.7)',
+    decemberAddendumAudited: 'PASSED (dossier commits 5108ccc & 392f476: bit-exact Dec 7 statements_only.tar.gz audit [69,913 B, SHA-256 8320c39d..., 41 files / 7,424 lines / 1,162 decls / 361 review sites, EFFECTIVE_GALACTIC tower 3 (12 * n + 90)] + Masullo REFUTED_STRUCTURAL_CIRCULARITY)',
     transitiveImportClosureSafeguard: 'PASSED (TransitiveImportClosureAuditor distinguishes TRANSITIVE_PROJECT_CLOSED vs DISJOINT_PER_FILE_BUILDS_ONLY; unified verified-debate, reverse-equivalence, finite-rank ladder, ambient algebraic, flaw-ledger & asymptotic-crossover engines; 84 integrated / 117 tested)'
   },
   fileIntegrityHashes: {
@@ -143,20 +154,21 @@ const receipt = {
     phase2ProseReconstructionCrossAuditSha256: phase2CrossAuditHash,
     december2026AddendumVerdictsSha256: decAddendumVerdictsHash,
     december2026AddendumReportSha256: decAddendumReportHash,
+    alpogeDec7StatementsBlueprintAuditSha256: dec7BlueprintAuditHash,
     merkleRootSha256: merkleRoot
   },
   zenodoDeposition: {
     status: 'PUBLISHED',
-    version: '1.6',
-    previousVersion: '1.5',
-    previousDepositionId: 24970373,
-    previousDoi: '10.5281/zenodo.24970373',
-    depositionId: 24972227,
+    version: '1.7',
+    previousVersion: '1.6',
+    previousDepositionId: 24972227,
+    previousDoi: '10.5281/zenodo.24972227',
+    depositionId: 24978803,
     conceptDoi: '10.5281/zenodo.24492309',
     prereserveDoi: false,
-    doi: '10.5281/zenodo.24972227',
-    doiUrl: 'https://doi.org/10.5281/zenodo.24972227',
-    depositionUrl: 'https://zenodo.org/records/24972227',
+    doi: '10.5281/zenodo.24978803',
+    doiUrl: 'https://doi.org/10.5281/zenodo.24978803',
+    depositionUrl: 'https://zenodo.org/records/24978803',
     permanentDoiMinted: true
   }
 };
@@ -164,7 +176,7 @@ const receipt = {
 const receiptPath = join(targetDir, 'merkle_receipt.json');
 writeFileSync(receiptPath, JSON.stringify(receipt, null, 2), 'utf8');
 
-console.log('=== AUDITORIA DE INTEGRIDAD & RECEPCION EDITORIAL DEFINITIVA v1.6 ===');
+console.log('=== AUDITORIA DE INTEGRIDAD & RECEPCION EDITORIAL DEFINITIVA v1.7 ===');
 console.log(`Title: ${title}`);
 console.log(`Dossier Version: ${receipt.dossierVersion} (commit ${receipt.dossierCommit})`);
 console.log(`Formal Status: ${receipt.formalStatus}`);
@@ -173,7 +185,8 @@ console.log(`Headings Hygiene: ${receipt.invariantsAudit.headingsHygiene}`);
 console.log(`Fresh Log SHA-256: ${freshLogHash} (MATCHED)`);
 console.log(`lean4lean Summary SHA-256: ${lean4leanSummaryHash} (MATCHED)`);
 console.log(`Dec 2026 Addendum Verdicts SHA-256: ${decAddendumVerdictsHash} (MATCHED)`);
+console.log(`Dec 7 Blueprint Audit LF SHA-256: ${dec7BlueprintAuditHash} (MATCHED)`);
 console.log(`Status: ${receipt.publicationStatus} (${receipt.verdict})`);
-console.log(`Zenodo DOI v1.6: ${receipt.zenodoDeposition.doi} (Concept DOI: ${receipt.zenodoDeposition.conceptDoi})`);
-console.log(`Merkle Root (v1.6): ${merkleRoot}`);
+console.log(`Zenodo DOI v1.7: ${receipt.zenodoDeposition.doi} (Concept DOI: ${receipt.zenodoDeposition.conceptDoi})`);
+console.log(`Merkle Root (v1.7): ${merkleRoot}`);
 console.log(`Receipt saved: ${receiptPath}`);

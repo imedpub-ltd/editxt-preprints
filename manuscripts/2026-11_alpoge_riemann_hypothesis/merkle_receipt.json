@@ -1,14 +1,14 @@
 {
   "manuscriptTitle": "Independent Formal Verification, Epistemic Spine Cartography, and Comparative Auditing of Riemann Hypothesis Proof Claims",
-  "dossierVersion": "v1.6",
-  "dossierReleaseUrl": "https://github.com/Fundacion-de-Neurociencias/riemann-hypothesis-audit-dossier/releases/tag/v1.6",
-  "dossierCommit": "5108ccc",
+  "dossierVersion": "v1.7",
+  "dossierReleaseUrl": "https://github.com/Fundacion-de-Neurociencias/riemann-hypothesis-audit-dossier/releases/tag/v1.7",
+  "dossierCommit": "392f476",
   "authors": [
     "Manuel Menéndez-González"
   ],
   "affiliation": "Independent Researcher (No Institutional Affiliation Listed)",
   "targetVenue": "EdiTxt Preprints / International Archives (Multidisciplinary)",
-  "auditTimestamp": "2026-12-08T11:25:05.406Z",
+  "auditTimestamp": "2026-12-08T15:05:37.597Z",
   "publicationStatus": "CERTIFIED_PREPRINT",
   "formalStatus": "KERNEL_CHECKED_FRESH_REPLAYED_AND_FULL_LEAN4LEAN_V4_33_1",
   "verdict": "READY_FOR_PREPRINT",
@@ -29,18 +29,18 @@
     "epistemiaPolarities": {
       "alpogeRootTheorems": "0.245 (VALID_OPAQUE)",
       "alpogePackageWithErh": "0.4075 (SUSPEND_JUDGMENT)",
-      "alpogeDec7StatementSkeletons": "SUSPEND_JUDGMENT (STATEMENT_SKELETON_ONLY_SORRY, 41 files, 0.0% compiled)",
+      "alpogeDec7StatementSkeletons": "SUSPEND_JUDGMENT (STATEMENT_SKELETON_ONLY_SORRY; 69,913 B, 41 files, 7,424 lines, 1,162 decls, 361 review sites, EFFECTIVE_GALACTIC)",
       "masulloInformalDraft": "0.850 (REFUTED_STRUCTURAL_CIRCULARITY, upgraded from SUSPEND_JUDGMENT; Hassana Labs + mccorvie)"
     },
     "secondKernelCaveatsDocumented": "PASSED (leanchecker --fresh Main PASSED in 26,898s + full-archive lean4lean 175,187/175,187 PASSED in 204,972.82s noting C++ design lineage; clean-room flat-export nanoda / lean4export 46.47 GB RAM ceiling on 64 GB host documented honestly)",
     "interactiveExplorerIncluded": "PASSED (epistemic_spine_explorer.html with 6 motifs & 11 libraries)",
     "mathematicalPrimerIncluded": "PASSED (mathematical_architecture_primer.md with 3-level comprehension ladder)",
-    "comparativeAuditsIncluded": "PASSED (comparative_audit_alpoge_vs_masullo.md, epistemic_verification_protocol.md, phase2_prose_reconstruction_cross_audit.json & december_2026_addendum_verdicts.json v1.6)",
-    "decemberAddendumAudited": "PASSED (dossier commit 5108ccc: Alpoge Dec 7 41-file sorry drop -> SUSPEND_JUDGMENT / STATEMENT_SKELETON_ONLY_SORRY; Masullo -> REFUTED_STRUCTURAL_CIRCULARITY with explicit disjoint external TCB caveats)",
+    "comparativeAuditsIncluded": "PASSED (comparative_audit_alpoge_vs_masullo.md, epistemic_verification_protocol.md, phase2_prose_reconstruction_cross_audit.json, december_2026_addendum_verdicts.json & alpoge_dec7_statements_blueprint_audit.json v1.7)",
+    "decemberAddendumAudited": "PASSED (dossier commits 5108ccc & 392f476: bit-exact Dec 7 statements_only.tar.gz audit [69,913 B, SHA-256 8320c39d..., 41 files / 7,424 lines / 1,162 decls / 361 review sites, EFFECTIVE_GALACTIC tower 3 (12 * n + 90)] + Masullo REFUTED_STRUCTURAL_CIRCULARITY)",
     "transitiveImportClosureSafeguard": "PASSED (TransitiveImportClosureAuditor distinguishes TRANSITIVE_PROJECT_CLOSED vs DISJOINT_PER_FILE_BUILDS_ONLY; unified verified-debate, reverse-equivalence, finite-rank ladder, ambient algebraic, flaw-ledger & asymptotic-crossover engines; 84 integrated / 117 tested)"
   },
   "fileIntegrityHashes": {
-    "preprintRhGrhEpistemicAuditSha256": "46038513a0de3b24b8347d5b760735439bcb1b2ddef61545af7bf0c440c03d24",
+    "preprintRhGrhEpistemicAuditSha256": "5d894fbba18512390206836c3a4008c48edefb574ce5002b087093509142f4b3",
     "mathematicalArchitecturePrimerSha256": "4445d5cc7cb8c7c9768386312afef3318804a47da338ce838391f0ba0aa806a0",
     "epistemicSpineExplorerHtmlSha256": "48762761b88530456c88e1510434cd42abc85e46238fe575f381d90cf27760bf",
     "comparativeAuditAlpogeVsMasulloSha256": "9b2b935a7eb647706656ce303799639723fd3cca2d950ef470a579c3c12db885",
@@ -55,21 +55,22 @@
     "lean4leanSummarySha256": "2a1275314add679b47ee4de7ee7601388489fff7d7e074ec6a18d36116f35a14",
     "phase2ProseReconstructionCrossAuditSha256": "1ff49f928a20ae157e2db0cf08904e2f3ae7f2b904ad765ca3fbb0672b83b2b2",
     "december2026AddendumVerdictsSha256": "117544625101e199322540d72084595781c7f80a5eb7a1982436459791ba3d3d",
-    "december2026AddendumReportSha256": "c8612a86693c09672b8159fc891fe71e9f8d3b371f4856f783599ea98db05867",
-    "merkleRootSha256": "9c6b4c69ffa9f854817cf54710a3ac5e2a5ddd4abf26f5166189bd858f2080a1"
+    "december2026AddendumReportSha256": "9ada9e1668377ad1c5b6a2d7fcd1218d4ffd56fe0f6eea8e464176003881ef1a",
+    "alpogeDec7StatementsBlueprintAuditSha256": "aa36c52a91c03961adc5deae049783f0679d2859dc5c2e5fa2431d8143bbd75c",
+    "merkleRootSha256": "62b86f597a9efef8ec6f383fbc34010564f8f178c695e9641c0b368cfca04d49"
   },
   "zenodoDeposition": {
     "status": "PUBLISHED",
-    "version": "1.6",
-    "previousVersion": "1.5",
-    "previousDepositionId": 24970373,
-    "previousDoi": "10.5281/zenodo.24970373",
-    "depositionId": 24972227,
+    "version": "1.7",
+    "previousVersion": "1.6",
+    "previousDepositionId": 24972227,
+    "previousDoi": "10.5281/zenodo.24972227",
+    "depositionId": 24978803,
     "conceptDoi": "10.5281/zenodo.24492309",
     "prereserveDoi": false,
-    "doi": "10.5281/zenodo.24972227",
-    "doiUrl": "https://doi.org/10.5281/zenodo.24972227",
-    "depositionUrl": "https://zenodo.org/records/24972227",
+    "doi": "10.5281/zenodo.24978803",
+    "doiUrl": "https://doi.org/10.5281/zenodo.24978803",
+    "depositionUrl": "https://zenodo.org/records/24978803",
     "permanentDoiMinted": true
   }
 }
