@@ -100,7 +100,7 @@ const merkleRoot = createHash('sha256')
 
 const receipt = {
   manuscriptTitle: title,
-  dossierVersion: 'v1.8',
+  dossierVersion: 'v1.8.1',
   dossierReleaseUrl: 'https://github.com/Fundacion-de-Neurociencias/riemann-hypothesis-audit-dossier/releases/tag/v1.8',
   dossierCommit: '392f476',
   authors: ['Manuel Menéndez-González'],
@@ -159,16 +159,16 @@ const receipt = {
   },
   zenodoDeposition: {
     status: 'PUBLISHED',
-    version: '1.8',
-    previousVersion: '1.7',
-    previousDepositionId: 24978803,
-    previousDoi: '10.5281/zenodo.24978803',
-    depositionId: 24981569,
+    version: '1.8.1',
+    previousVersion: '1.8',
+    previousDepositionId: 24981569,
+    previousDoi: '10.5281/zenodo.24981569',
+    depositionId: 24982227,
     conceptDoi: '10.5281/zenodo.24492309',
     prereserveDoi: false,
-    doi: '10.5281/zenodo.24981569',
-    doiUrl: 'https://doi.org/10.5281/zenodo.24981569',
-    depositionUrl: 'https://zenodo.org/records/24981569',
+    doi: '10.5281/zenodo.24982227',
+    doiUrl: 'https://doi.org/10.5281/zenodo.24982227',
+    depositionUrl: 'https://zenodo.org/records/24982227',
     permanentDoiMinted: true
   }
 };
@@ -176,7 +176,7 @@ const receipt = {
 const receiptPath = join(targetDir, 'merkle_receipt.json');
 writeFileSync(receiptPath, JSON.stringify(receipt, null, 2), 'utf8');
 
-console.log('=== AUDITORIA DE INTEGRIDAD & RECEPCION EDITORIAL DEFINITIVA v1.8 ===');
+console.log('=== AUDITORIA DE INTEGRIDAD & RECEPCION EDITORIAL DEFINITIVA v1.8.1 ===');
 console.log(`Title: ${title}`);
 console.log(`Dossier Version: ${receipt.dossierVersion} (commit ${receipt.dossierCommit})`);
 console.log(`Formal Status: ${receipt.formalStatus}`);
@@ -187,6 +187,6 @@ console.log(`lean4lean Summary SHA-256: ${lean4leanSummaryHash} (MATCHED)`);
 console.log(`Dec 2026 Addendum Verdicts SHA-256: ${decAddendumVerdictsHash} (MATCHED)`);
 console.log(`Dec 7 Blueprint Audit LF SHA-256: ${dec7BlueprintAuditHash} (MATCHED)`);
 console.log(`Status: ${receipt.publicationStatus} (${receipt.verdict})`);
-console.log(`Zenodo DOI v1.8: ${receipt.zenodoDeposition.doi} (Concept DOI: ${receipt.zenodoDeposition.conceptDoi})`);
-console.log(`Merkle Root (v1.8): ${merkleRoot}`);
+console.log(`Zenodo DOI v1.8.1: ${receipt.zenodoDeposition.doi} (Concept DOI: ${receipt.zenodoDeposition.conceptDoi})`);
+console.log(`Merkle Root (v1.8.1): ${merkleRoot}`);
 console.log(`Receipt saved: ${receiptPath}`);

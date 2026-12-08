@@ -1,15 +1,15 @@
 {
   "manuscript_id": "2026-11_alpoge_riemann_hypothesis",
   "title": "Independent Formal Verification, Epistemic Spine Cartography, and Comparative Auditing of Riemann Hypothesis Proof Claims",
-  "version": "1.8",
+  "version": "1.8.1",
   "status": "CERTIFIED_PREPRINT",
   "verdict": "READY_FOR_PREPRINT",
   "is_published": true,
   "is_finished": true,
   "publication_blocked": false,
   "permanent_doi_minted": true,
-  "zenodo_doi": "10.5281/zenodo.24981569",
-  "previous_zenodo_doi": "10.5281/zenodo.24978803",
+  "zenodo_doi": "10.5281/zenodo.24982227",
+  "previous_zenodo_doi": "10.5281/zenodo.24981569",
   "zenodo_concept_doi": "10.5281/zenodo.24492309",
   "authors": [
     {

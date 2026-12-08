@@ -1,6 +1,6 @@
 {
   "manuscriptTitle": "Independent Formal Verification, Epistemic Spine Cartography, and Comparative Auditing of Riemann Hypothesis Proof Claims",
-  "dossierVersion": "v1.8",
+  "dossierVersion": "v1.8.1",
   "dossierReleaseUrl": "https://github.com/Fundacion-de-Neurociencias/riemann-hypothesis-audit-dossier/releases/tag/v1.8",
   "dossierCommit": "392f476",
   "authors": [
@@ -8,7 +8,7 @@
   ],
   "affiliation": "Independent Researcher (No Institutional Affiliation Listed)",
   "targetVenue": "EdiTxt Preprints / International Archives (Multidisciplinary)",
-  "auditTimestamp": "2026-12-08T16:52:04.847Z",
+  "auditTimestamp": "2026-12-08T17:20:10.941Z",
   "publicationStatus": "CERTIFIED_PREPRINT",
   "formalStatus": "KERNEL_CHECKED_FRESH_REPLAYED_AND_FULL_LEAN4LEAN_V4_33_1",
   "verdict": "READY_FOR_PREPRINT",
@@ -40,7 +40,7 @@
     "transitiveImportClosureSafeguard": "PASSED (transitive import-closure auditing distinguishes TRANSITIVE_PROJECT_CLOSED vs DISJOINT_PER_FILE_BUILDS_ONLY alongside unified structural & semantic verification oracles)"
   },
   "fileIntegrityHashes": {
-    "preprintRhGrhEpistemicAuditSha256": "080138ef95f1c4d2560fde887e70b4135a91b85f414464206bfc01cd0d73ca08",
+    "preprintRhGrhEpistemicAuditSha256": "bc76937f3ae1246a36fe910ef95bd66214ef426f7edad0ec7905b375ce00bf80",
     "mathematicalArchitecturePrimerSha256": "4445d5cc7cb8c7c9768386312afef3318804a47da338ce838391f0ba0aa806a0",
     "epistemicSpineExplorerHtmlSha256": "48762761b88530456c88e1510434cd42abc85e46238fe575f381d90cf27760bf",
     "comparativeAuditAlpogeVsMasulloSha256": "9b2b935a7eb647706656ce303799639723fd3cca2d950ef470a579c3c12db885",
@@ -57,20 +57,20 @@
     "december2026AddendumVerdictsSha256": "117544625101e199322540d72084595781c7f80a5eb7a1982436459791ba3d3d",
     "december2026AddendumReportSha256": "9ada9e1668377ad1c5b6a2d7fcd1218d4ffd56fe0f6eea8e464176003881ef1a",
     "alpogeDec7StatementsBlueprintAuditSha256": "aa36c52a91c03961adc5deae049783f0679d2859dc5c2e5fa2431d8143bbd75c",
-    "merkleRootSha256": "8857282917f642be3563bf307412f3d7723150b15e45d06cc7503f03ed8ab2ba"
+    "merkleRootSha256": "362e85e5fd23cf83f43d7c56e38b6074e22d9a57e626c1294d53a909fa9071b5"
   },
   "zenodoDeposition": {
     "status": "PUBLISHED",
-    "version": "1.8",
-    "previousVersion": "1.7",
-    "previousDepositionId": 24978803,
-    "previousDoi": "10.5281/zenodo.24978803",
-    "depositionId": 24981569,
+    "version": "1.8.1",
+    "previousVersion": "1.8",
+    "previousDepositionId": 24981569,
+    "previousDoi": "10.5281/zenodo.24981569",
+    "depositionId": 24982227,
     "conceptDoi": "10.5281/zenodo.24492309",
     "prereserveDoi": false,
-    "doi": "10.5281/zenodo.24981569",
-    "doiUrl": "https://doi.org/10.5281/zenodo.24981569",
-    "depositionUrl": "https://zenodo.org/records/24981569",
+    "doi": "10.5281/zenodo.24982227",
+    "doiUrl": "https://doi.org/10.5281/zenodo.24982227",
+    "depositionUrl": "https://zenodo.org/records/24982227",
     "permanentDoiMinted": true
   }
 }
