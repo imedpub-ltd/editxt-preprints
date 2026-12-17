@@ -27,7 +27,8 @@ tracked files, and never attempt to bypass anti-bot controls).
 1. Check for `xelatex` or `tectonic`. If neither is installed locally, download the standalone **Tectonic** release binary into the session scratch directory instead of asking the user to install TeXLive/MiKTeX.
 2. Ensure `main.tex` uses portable font fallbacks via `\IfFontExistsTF` (e.g., `Cascadia Mono` -> `Consolas`) and `\allowbreak` inside long monospace identifiers in narrow tables.
 3. Compile `main.tex` with `--keep-intermediates --keep-logs`, verify exit code `0` and **zero `Overfull \hbox` or undefined reference warnings**, and copy `main.pdf` to `preprint_*_v<X.Y>.pdf`.
-4. Extract and inspect text from `preprint_*_v<X.Y>.pdf` with `pdfplumber` (verifying Unicode TCB blocks, clean spacing across slashes/commas/cells, and absence of stale version captions).
+4. Run `python scripts/paperdraw/figcheck.py <figure.pdf> --json` on modified/new PDF figures (zero `ERROR`s for embedded fonts, min font size, and text collisions — see the `paperdraw-figures` skill).
+5. Extract and inspect text from `preprint_*_v<X.Y>.pdf` with `pdfplumber` (verifying Unicode TCB blocks, clean spacing across slashes/commas/cells, and absence of stale version captions).
 
 ## 3. Pre-Freeze Peer-Review Coherence Gate
 Before sealing a release or uploading to Zenodo, verify all six peer-review safeguards across Markdown, LaTeX, figures, and metadata in lockstep:
